@@ -1,0 +1,105 @@
+{% extends "adminpanel/base.html" %}
+
+{% block title %}{% if object %}Edit Product{% else %}Add Product{% endif %} - CakeShop Admin{% endblock %}
+{% block header %}{% if object %}Edit Product: {{ object.name }}{% else %}Add New Product{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <form method="post" class="space-y-6 p-6">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="rounded-md bg-destructive/15 p-3 text-sm text-destructive">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Name -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Name</label>
+                    <input type="text" name="{{ form.name.name }}" value="{{ form.name.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.name.errors %}<p class="text-sm text-destructive">{{ form.name.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Category -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Category</label>
+                    <select name="{{ form.category.name }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                        {% for x, y in form.fields.category.choices %}
+                        <option value="{{ x }}" {% if form.category.value|stringformat:'s' == x|stringformat:'s' %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if form.category.errors %}<p class="text-sm text-destructive">{{ form.category.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Price -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Price</label>
+                    <input type="number" step="0.01" name="{{ form.price.name }}" value="{{ form.price.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.price.errors %}<p class="text-sm text-destructive">{{ form.price.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Weight -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Weight (kg)</label>
+                    <input type="number" step="0.01" name="{{ form.weight_kg.name }}" value="{{ form.weight_kg.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.weight_kg.errors %}<p class="text-sm text-destructive">{{ form.weight_kg.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Stock -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Stock</label>
+                    <input type="number" name="{{ form.stock.name }}" value="{{ form.stock.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.stock.errors %}<p class="text-sm text-destructive">{{ form.stock.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-2">
+                <label class="text-sm font-medium leading-none">Description</label>
+                <textarea name="{{ form.description.name }}" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{{ form.description.value|default:'' }}</textarea>
+                {% if form.description.errors %}<p class="text-sm text-destructive">{{ form.description.errors.0 }}</p>{% endif %}
+            </div>
+
+            <!-- Ingredients & Allergens -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Ingredients</label>
+                    <textarea name="{{ form.ingredients.name }}" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{{ form.ingredients.value|default:'' }}</textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Allergens</label>
+                    <textarea name="{{ form.allergens.name }}" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{{ form.allergens.value|default:'' }}</textarea>
+                </div>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="flex flex-wrap gap-6">
+                <div class="flex items-center space-x-2">
+                    <input type="checkbox" name="{{ form.is_eggless.name }}" id="{{ form.is_eggless.id_for_label }}" {% if form.is_eggless.value %}checked{% endif %} class="h-4 w-4 rounded border-primary text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                    <label for="{{ form.is_eggless.id_for_label }}" class="text-sm font-medium leading-none">Eggless</label>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input type="checkbox" name="{{ form.is_vegan.name }}" id="{{ form.is_vegan.id_for_label }}" {% if form.is_vegan.value %}checked{% endif %} class="h-4 w-4 rounded border-primary text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                    <label for="{{ form.is_vegan.id_for_label }}" class="text-sm font-medium leading-none">Vegan</label>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input type="checkbox" name="{{ form.is_active.name }}" id="{{ form.is_active.id_for_label }}" {% if form.is_active.value %}checked{% endif %} class="h-4 w-4 rounded border-primary text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                    <label for="{{ form.is_active.id_for_label }}" class="text-sm font-medium leading-none">Active</label>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-4 pt-4">
+                <a href="{% url 'product-list' %}" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 py-2 px-4">
+                    Cancel
+                </a>
+                <button type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 px-4">
+                    {% if object %}Update Product{% else %}Create Product{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

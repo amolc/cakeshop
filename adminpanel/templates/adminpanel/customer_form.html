@@ -1,0 +1,84 @@
+{% extends "adminpanel/base.html" %}
+
+{% block title %}{% if object %}Edit Customer{% else %}Add Customer{% endif %} - CakeShop Admin{% endblock %}
+{% block header %}{% if object %}Edit Customer: {{ object.first_name }} {{ object.last_name }}{% else %}Add New Customer{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <form method="post" class="space-y-6 p-6">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="rounded-md bg-destructive/15 p-3 text-sm text-destructive">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Name -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">First Name</label>
+                    <input type="text" name="{{ form.first_name.name }}" value="{{ form.first_name.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.first_name.errors %}<p class="text-sm text-destructive">{{ form.first_name.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Last Name</label>
+                    <input type="text" name="{{ form.last_name.name }}" value="{{ form.last_name.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.last_name.errors %}<p class="text-sm text-destructive">{{ form.last_name.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Contact -->
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Email</label>
+                    <input type="email" name="{{ form.email.name }}" value="{{ form.email.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.email.errors %}<p class="text-sm text-destructive">{{ form.email.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Phone</label>
+                    <input type="text" name="{{ form.phone.name }}" value="{{ form.phone.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.phone.errors %}<p class="text-sm text-destructive">{{ form.phone.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Address -->
+                <div class="space-y-2 md:col-span-2">
+                    <label class="text-sm font-medium leading-none">Address Line 1</label>
+                    <input type="text" name="{{ form.address_line1.name }}" value="{{ form.address_line1.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.address_line1.errors %}<p class="text-sm text-destructive">{{ form.address_line1.errors.0 }}</p>{% endif %}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">City</label>
+                    <input type="text" name="{{ form.city.name }}" value="{{ form.city.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.city.errors %}<p class="text-sm text-destructive">{{ form.city.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">State</label>
+                    <input type="text" name="{{ form.state.name }}" value="{{ form.state.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.state.errors %}<p class="text-sm text-destructive">{{ form.state.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Postal Code</label>
+                    <input type="text" name="{{ form.postal_code.name }}" value="{{ form.postal_code.value|default:'' }}" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" required>
+                    {% if form.postal_code.errors %}<p class="text-sm text-destructive">{{ form.postal_code.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <!-- Active Checkbox -->
+            <div class="flex items-center space-x-2 pt-2">
+                <input type="checkbox" name="{{ form.is_active.name }}" id="{{ form.is_active.id_for_label }}" {% if form.is_active.value %}checked{% endif %} class="h-4 w-4 rounded border-primary text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                <label for="{{ form.is_active.id_for_label }}" class="text-sm font-medium leading-none">Active</label>
+            </div>
+
+            <div class="flex items-center justify-end space-x-4 pt-4">
+                <a href="{% url 'customer-list' %}" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 py-2 px-4">
+                    Cancel
+                </a>
+                <button type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 px-4">
+                    {% if object %}Update Customer{% else %}Create Customer{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

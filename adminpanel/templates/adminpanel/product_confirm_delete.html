@@ -1,0 +1,28 @@
+{% extends "adminpanel/base.html" %}
+
+{% block title %}Delete Product - CakeShop Admin{% endblock %}
+{% block header %}Delete Product{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-10">
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="p-6 space-y-4">
+            <h3 class="text-lg font-semibold text-destructive">Confirm Deletion</h3>
+            <p class="text-sm text-muted-foreground">
+                Are you sure you want to delete the product <strong>"{{ object.name }}"</strong>? 
+                This action cannot be undone.
+            </p>
+            
+            <form method="post" class="flex justify-end space-x-4 pt-4">
+                {% csrf_token %}
+                <a href="{% url 'product-list' %}" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 py-2 px-4">
+                    Cancel
+                </a>
+                <button type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-destructive text-destructive-foreground hover:bg-destructive/90 h-10 py-2 px-4">
+                    Delete Product
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

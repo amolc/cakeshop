@@ -1,0 +1,15 @@
+{
+  "name": "cakeshop",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "newman run cakeshop_postman_collection.json --env-var baseUrl=http://127.0.0.1:8000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "newman": "^6.2.2"
+  }
+}

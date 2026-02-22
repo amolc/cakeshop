@@ -1,0 +1,94 @@
+{% extends "adminpanel/base.html" %}
+
+{% block title %}Dashboard - CakeShop Admin{% endblock %}
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <!-- Category Card -->
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="p-6 flex flex-row items-center justify-between space-y-0 pb-2">
+            <h3 class="tracking-tight text-sm font-medium">Total Categories</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="h-4 w-4 text-muted-foreground">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+        </div>
+        <div class="p-6 pt-0">
+            <div class="text-2xl font-bold">{{ category_count }}</div>
+            <p class="text-xs text-muted-foreground">Active cake categories</p>
+        </div>
+    </div>
+
+    <!-- Product Card -->
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="p-6 flex flex-row items-center justify-between space-y-0 pb-2">
+            <h3 class="tracking-tight text-sm font-medium">Total Products</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="h-4 w-4 text-muted-foreground">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+        </div>
+        <div class="p-6 pt-0">
+            <div class="text-2xl font-bold">{{ product_count }}</div>
+            <p class="text-xs text-muted-foreground">Available cakes</p>
+        </div>
+    </div>
+
+    <!-- Customer Card -->
+    <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="p-6 flex flex-row items-center justify-between space-y-0 pb-2">
+            <h3 class="tracking-tight text-sm font-medium">Total Customers</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="h-4 w-4 text-muted-foreground">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+        <div class="p-6 pt-0">
+            <div class="text-2xl font-bold">{{ customer_count }}</div>
+            <p class="text-xs text-muted-foreground">Registered customers</p>
+        </div>
+    </div>
+</div>
+
+<div class="mt-6 rounded-lg border bg-card text-card-foreground shadow-sm">
+    <div class="flex flex-col space-y-1.5 p-6">
+        <h3 class="font-semibold leading-none tracking-tight">Recent Products</h3>
+        <p class="text-sm text-muted-foreground">Latest cakes added to the inventory.</p>
+    </div>
+    <div class="p-6 pt-0">
+        <div class="relative w-full overflow-auto">
+            <table class="w-full caption-bottom text-sm">
+                <thead class="[&_tr]:border-b">
+                    <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                        <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Name</th>
+                        <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Category</th>
+                        <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Price</th>
+                        <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="[&_tr:last-child]:border-0">
+                    {% for product in recent_products %}
+                    <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                        <td class="p-4 align-middle font-medium">{{ product.name }}</td>
+                        <td class="p-4 align-middle">{{ product.category.name }}</td>
+                        <td class="p-4 align-middle">${{ product.price }}</td>
+                        <td class="p-4 align-middle">
+                            {% if product.is_active %}
+                            <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary text-primary-foreground hover:bg-primary/80">Active</span>
+                            {% else %}
+                            <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-4 align-middle text-center text-muted-foreground">No recent products found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
